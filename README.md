@@ -1,0 +1,17 @@
+# Torche
+
+Transformez votre écran Android en lampe de poche. Un appui sur le bouton central affiche un fond blanc à luminosité maximale et empêche la mise en veille. Un deuxième appui éteint la torche.
+
+[Télécharger l’APK signé](https://github.com/gringo1er-rgb/torche-android/releases/latest/download/Torche.apk) · Android 8 ou supérieur
+
+## Extinction de l’écran
+
+Pour éteindre immédiatement l’écran et verrouiller le téléphone, touchez **Activer le verrouillage à l’extinction** sur l’écran d’accueil et confirmez la demande Android. La seule fonction d’administration demandée est le verrouillage. Vous pouvez la désactiver depuis le même écran avant de désinstaller l’application.
+
+Sans cette autorisation, le second appui affiche un fond noir à luminosité minimale. La mise en veille automatique reprend et le bouton reste accessible.
+
+Le réglage de luminosité s’applique uniquement à la fenêtre de Torche. L’application n’utilise ni la caméra ni Internet.
+
+## Compilation
+
+Ouvrez le dossier du dépôt dans Android Studio avec le SDK Android 36 et un JDK 17. Avec Gradle 8.11.1 installé, lancez `gradle assembleDebug`. L’APK de test se trouve dans `build/outputs/apk/debug/`.
