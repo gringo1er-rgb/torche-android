@@ -1,3 +1,5 @@
+<img src="logo.png" width="128" alt="Logo de Torche">
+
 # Torche
 
 Transformez votre écran Android en lampe de poche. Un appui sur le bouton central affiche un fond blanc à luminosité maximale et empêche la mise en veille. Le bouton disparaît pour laisser une surface blanche uniforme, pratique pour examiner un négatif. Touchez ensuite n’importe où sur le fond blanc pour éteindre la torche.
