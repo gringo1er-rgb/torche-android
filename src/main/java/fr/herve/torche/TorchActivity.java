@@ -37,11 +37,9 @@ public final class TorchActivity extends Activity {
         stage.addView(option, params);
         setContentView(stage);
         option.setOnClickListener(v -> configureLock());
-        power.setOnClickListener(v -> {
-            if (!lit) {
-                render(true, false);
-                return;
-            }
+        power.setOnClickListener(v -> render(true, false));
+        stage.setOnClickListener(v -> {
+            if (!lit) return;
             render(false, true);
             if (active()) {
                 try { policy.lockNow(); }
@@ -104,10 +102,17 @@ public final class TorchActivity extends Activity {
         window.setAttributes(attrs);
         if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        stage.setSystemUiVisibility(5894);
+        stage.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        stage.setClickable(on);
+        stage.setFocusable(on);
+        stage.setContentDescription(on ? "Éteindre la torche" : null);
+        power.setVisibility(on ? View.GONE : View.VISIBLE);
         stage.setBackgroundColor(on ? Color.WHITE : Color.BLACK);
         option.setVisibility(on || dark ? View.GONE : View.VISIBLE);
-        power.setContentDescription(on ? "Éteindre la torche" : "Allumer la torche");
+        power.setContentDescription("Allumer la torche");
         power.invalidate();
     }
 
@@ -125,7 +130,7 @@ public final class TorchActivity extends Activity {
             float r = getWidth()/2f;
             canvas.translate(r,r);
             canvas.scale(r/62,r/62);
-            pen.setColor(lit ? 0x66000000 : dim ? 0x88ffffff : 0xffffcf74);
+            pen.setColor(dim ? 0x88ffffff : 0xffffcf74);
             pen.setStrokeWidth(isPressed() || isFocused() ? 3 : 1.5f);
             canvas.drawCircle(0,0,59,pen);
             pen.setStrokeWidth(4);
