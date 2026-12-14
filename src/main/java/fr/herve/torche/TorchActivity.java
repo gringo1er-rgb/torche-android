@@ -47,6 +47,13 @@ public final class TorchActivity extends Activity {
             }
         });
         render(state != null && state.getBoolean("lit"), state != null && state.getBoolean("dim"));
+        if (getIntent().getBooleanExtra("auto", false)) render(true, false);
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent.getBooleanExtra("auto", false)) render(true, false);
     }
 
     private boolean active() {

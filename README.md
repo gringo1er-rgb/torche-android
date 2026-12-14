@@ -6,6 +6,14 @@ Transformez votre écran Android en lampe de poche. Un appui sur le bouton centr
 
 [Télécharger l’APK signé](https://github.com/gringo1er-rgb/torche-android/releases/latest/download/Torche.apk) · Android 8 ou supérieur
 
+## Widget d’écran d’accueil
+
+Depuis la version 1.3, Torche fournit un widget 1×1 : appui long sur l’écran
+d’accueil → **Widgets** → Torche → glisser sur l’accueil. Un appui sur le widget
+allume la torche d’écran immédiatement, sans passer par l’écran d’accueil de
+l’application. Un second appui sur le fond blanc éteint la torche (et verrouille
+l’écran si l’option est activée).
+
 ## Extinction de l’écran
 
 Pour éteindre immédiatement l’écran et verrouiller le téléphone, touchez **Activer le verrouillage à l’extinction** sur l’écran d’accueil et confirmez la demande Android. La seule fonction d’administration demandée est le verrouillage. Vous pouvez la désactiver depuis le même écran avant de désinstaller l’application.
